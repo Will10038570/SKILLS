@@ -34,5 +34,6 @@
 
 ## Skill 與 Plugin 使用規範
 
-- 除非使用者主動要求（明確提到 skill 名稱、plugin 名稱，或使用 `/skill-name` 語法），否則不可自行決定呼叫任何 skill 或 plugin。
+- 若當前 session 判斷有需要呼叫某 skill 或 plugin，必須先詢問使用者是否同意，待確認後才可執行。
+- 若當前執行者為 sub-agent（由主 agent 派遣的子代理），則可直接使用 skill 或 plugin，無需額外詢問。
 - 每次使用 skill 或 plugin 時，必須在回應中明確印出一行說明，格式為：`> 使用 [名稱] skill` 或 `> 使用 [名稱] plugin`。
