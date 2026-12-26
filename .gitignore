@@ -6,3 +6,9 @@
 !CLAUDE.md
 !skills/
 !skills/**
+!plugins/
+!plugins/installed_plugins.json
+!plugins/cache/
+!plugins/cache/claude-plugins-official/
+!plugins/cache/claude-plugins-official/**
+plugins/cache/**/.git
