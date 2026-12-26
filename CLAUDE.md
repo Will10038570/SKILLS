@@ -71,3 +71,4 @@
 - repo 只追蹤 `~/.claude/plugins/my_plugins.txt`（一行一個 `<plugin>@<marketplace>`，`#` 開頭為註解），不追蹤 `installed_plugins.json`、`plugins/cache/` 等 Claude Code 內部資料。
 - 當使用者要求依清單安裝 plugin 時：讀取 `my_plugins.txt`，與 `claude plugin list` 比對，對尚未安裝的項目執行 `claude plugin install <name> --scope user`；若 marketplace 不存在，先詢問使用者是否執行 `claude plugin marketplace add`。
 - 新增或移除 plugin 時，同步更新 `my_plugins.txt`。
+- 檢查與同步流程已寫成 `check-plugins` skill（`skills/check-plugins/SKILL.md`）：本機缺少的詢問後安裝，本機多出的只列出不動作，不比對版本。
