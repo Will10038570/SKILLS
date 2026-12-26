@@ -65,3 +65,9 @@
 - 若當前 session 判斷有需要呼叫某 skill 或 plugin，必須先詢問使用者是否同意，待確認後才可執行。
 - 若當前執行者為 sub-agent（由主 agent 派遣的子代理），則可直接使用 skill 或 plugin，無需額外詢問。
 - 每次使用 skill 或 plugin 時，必須在回應中明確印出一行說明，格式為：`> 使用 [名稱] skill` 或 `> 使用 [名稱] plugin`。
+
+## Plugin 清單與安裝
+
+- repo 只追蹤 `~/.claude/plugins/my_plugins.txt`（一行一個 `<plugin>@<marketplace>`，`#` 開頭為註解），不追蹤 `installed_plugins.json`、`plugins/cache/` 等 Claude Code 內部資料。
+- 當使用者要求依清單安裝 plugin 時：讀取 `my_plugins.txt`，與 `claude plugin list` 比對，對尚未安裝的項目執行 `claude plugin install <name> --scope user`；若 marketplace 不存在，先詢問使用者是否執行 `claude plugin marketplace add`。
+- 新增或移除 plugin 時，同步更新 `my_plugins.txt`。
